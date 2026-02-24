@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+    <title>Grid Challenge</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      .grid-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-rows: auto auto auto auto;
+        grid-template-areas:
+          "header  header  header"
+          "sidebar main    main"
+          "sidebar article1 article2"
+          "footer  footer  footer";
+        gap: 10px;
+        padding: 10px;
+      }
+
+      .grid-container > * {
+        border: 1px solid black;
+        padding: 20px;
+      }
+
+      header {
+        grid-area: header;
+      }
+      .sidebar {
+        grid-area: sidebar;
+      }
+      .main {
+        grid-area: main;
+      }
+      .article1 {
+        grid-area: article1;
+      }
+      .article2 {
+        grid-area: article2;
+      }
+      footer {
+        grid-area: footer;
+      }
+
+      @media (max-width: 600px) {
+        .grid-container {
+          grid-template-columns: 1fr;
+          grid-template-areas:
+            "header"
+            "sidebar"
+            "main"
+            "article1"
+            "article2"
+            "footer";
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid-container">
+      <header>This is the Header!</header>
+      <aside class="sidebar">This is the Sidebar!</aside>
+      <article class="main">This is the Main Article!</article>
+      <article class="article1">This is Article 1!</article>
+      <article class="article2">This is Article 2!</article>
+      <footer>This is the Footer!</footer>
+    </div>
+  </body>
+</html>
